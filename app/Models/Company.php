@@ -13,7 +13,12 @@ class Company extends Model
         'address',
         'subdomain',
         'color',
-        'logo'
+        'logo',
+        'payment_status',
+        'subscription_expiry',
+        'razorpay_customer_id',
+        'razorpay_subscription_id',
+        'plan_id',
     ];
 
     public function users()
@@ -39,5 +44,10 @@ class Company extends Model
     public function siteTransactions()
     {
         return $this->hasMany(SiteTransaction::class);
+    }
+
+    public function plan()
+    {
+        return $this->belongsTo(Plan::class);
     }
 }

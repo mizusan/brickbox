@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\ForgotPasswordController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\ResetPasswordController;
+use App\Http\Controllers\RazorpayController;
 
 Route::get('/', function () {
 
@@ -23,3 +24,9 @@ Route::post('/forgot-password', [ForgotPasswordController::class, 'send'])->name
 
 Route::get('/reset-password/{token}', [ResetPasswordController::class, 'show'])->name('password.reset');
 Route::post('/reset-password', [ResetPasswordController::class, 'reset'])->name('password.update');
+
+Route::get('/company/{company}/subscribe', [RazorpayController::class, 'subscribe'])->name('company.subscribe');
+Route::post('/company/create-order', [RazorpayController::class, 'createCompanyOrder']);
+Route::post('/webhook/razorpay', [RazorpayController::class, 'webhook']);
+
+

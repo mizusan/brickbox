@@ -5,6 +5,8 @@ namespace App\Filament\Resources\Companies\Schemas;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\ColorPicker;
+use Filament\Forms\Components\Select;
+use Filament\Forms\Components\DatePicker;
 use Filament\Schemas\Schema;
 
 class CompanyForm
@@ -13,14 +15,31 @@ class CompanyForm
     {
         return $schema
             ->components([
-                TextInput::make('name')
-                    ->required(),
-                TextInput::make('email')
-                    ->label('Email address')
-                    ->email(),
-                TextInput::make('phone')
-                    ->tel(),
+                TextInput::make('name')->required(),
+                TextInput::make('email')->label('Email address')->email(),
+                TextInput::make('phone')->tel(),
                 TextInput::make('address'),
+
+                Select::make('plan_id')
+                    ->relationship('plan', 'name')
+                    ->label('Plan')
+                    ->searchable()
+                    ->required(),
+
+                Select::make('payment_status')
+                    ->options([
+                        'pending' => 'Pending',
+                        'active' => 'Active',
+                        'expired' => 'Expired',
+                    ])
+                    ->default('pending')
+                    ->required(),
+
+                DatePicker::make('subscription_expiry')
+                    ->label('Subscription Expires At')
+                    ->default(now()->addYear())
+                    ->disabled()
+                    ->helperText('Automatically updated after successful payment'),
 
                 TextInput::make('subdomain')
                     ->label('Company Subdomain')
@@ -36,11 +55,10 @@ class CompanyForm
                     ->helperText('Final URL will be: https://{subdomain}.brickbox.local')
                     ->required(),
 
-
                 ColorPicker::make('color')
                     ->label('Brand Color')
-                    ->default('#4997D3')
-                    ->helperText('Used for brand theming inside dashboard'),
+                    ->default('#4997D3'),
+
                 FileUpload::make('logo')
                     ->image()
                     ->directory('company-logos')
