@@ -2,6 +2,10 @@
 
 namespace App\Providers\Filament;
 
+use App\Filament\Pages\Payment;
+use App\Filament\Widgets\PlanCardsWidget;
+use App\Http\Middleware\CheckCompanySubscription;
+use App\Http\Middleware\TenantMiddleware;
 use Filament\Facades\Filament;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
@@ -37,12 +41,15 @@ class CompanyPanelProvider extends PanelProvider
             ])
             ->discoverResources(in: app_path('Filament/Company/Resources'), for: 'App\Filament\Company\Resources')
             ->discoverPages(in: app_path('Filament/Company/Pages'), for: 'App\Filament\Company\Pages')
+            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\Filament\Pages')
             ->pages([
                 Dashboard::class,
+                Payment::class,
             ])
             ->discoverWidgets(in: app_path('Filament/Company/Widgets'), for: 'App\Filament\Company\Widgets')
             ->widgets([
                 AccountWidget::class,
+                // PlanCardsWidget::class,
             ])
             ->middleware([
                 EncryptCookies::class,
@@ -54,7 +61,8 @@ class CompanyPanelProvider extends PanelProvider
                 SubstituteBindings::class,
                 DisableBladeIconComponents::class,
                 DispatchServingFilamentEvent::class,
-                \App\Http\Middleware\TenantMiddleware::class,
+                TenantMiddleware::class,
+                CheckCompanySubscription::class,
             ])
             ->authMiddleware([
                 Authenticate::class,

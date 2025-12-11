@@ -38,6 +38,7 @@ class CompanyForm
                 DatePicker::make('subscription_expiry')
                     ->label('Subscription Expires At')
                     ->default(now()->addYear())
+                    ->dehydrated(false)
                     ->disabled()
                     ->helperText('Automatically updated after successful payment'),
 
