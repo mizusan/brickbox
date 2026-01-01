@@ -57,6 +57,7 @@ class AdminPanelProvider extends PanelProvider
             ->authMiddleware([
                 Authenticate::class,
                 \App\Http\Middleware\SuperAdminOnly::class,
-            ]);
+            ])
+            ->favicon(asset('images/favicon.png'));
     }
 }
